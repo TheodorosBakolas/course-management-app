@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${currentCourse.title})}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <div th:replace="~{students/tabs :: tabs('students')}"></div>
+    <div class="title">
+        <input type="search" placeholder="Find a student" aria-label="Find a student" data-search
+               th:unless="${students.isEmpty()}">
+        <a class="button" th:href="@{/courses/{id}/students/new(id=${currentCourse.id})}">Add a student</a>
+    </div>
+
+    <p class="empty" th:if="${students.isEmpty()}">Nobody is registered for this course yet.</p>
+    <table th:unless="${students.isEmpty()}">
+        <thead>
+        <tr>
+            <th>Number</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th class="number">Registered</th>
+            <th class="number">Year</th>
+            <th class="number">Semester</th>
+            <th class="number">Project</th>
+            <th class="number">Final exam</th>
+            <th class="number">Overall</th>
+            <th data-fixed><span class="hidden">Actions</span></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="student : ${students}">
+            <td th:text="${student.studentNumber}">S1001</td>
+            <td class="main" th:text="${student.name}">Name</td>
+            <td th:text="${student.department}">Department</td>
+            <td class="number" th:text="${student.registrationYear}">2024</td>
+            <td class="number" th:text="${student.yearOfStudies}">1</td>
+            <td class="number" th:text="${student.currentSemester}">1</td>
+            <td class="number" th:text="${student.projectGrade} ?: '–'">7.5</td>
+            <td class="number" th:text="${student.finalExamGrade} ?: '–'">6.0</td>
+            <td class="number" th:with="grade=${student.overallGrade}">
+                <span class="grade" th:if="${grade != null}" th:classappend="${grade >= 5} ? 'passed' : 'failed'"
+                      th:text="${grade}">6.6</span>
+                <span th:if="${grade == null}">–</span>
+            </td>
+            <td class="actions">
+                <a th:href="@{/courses/{id}/students/{studentId}/edit(id=${currentCourse.id}, studentId=${student.id})}">Edit</a>
+                <form th:action="@{/courses/{id}/students/{studentId}/delete(id=${currentCourse.id}, studentId=${student.id})}"
+                      method="post" data-confirm="Remove this student from the course?">
+                    <button class="link danger">Remove</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

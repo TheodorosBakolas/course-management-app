@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Something went wrong')}"></head>
+<body>
+<main class="narrow">
+    <h1 th:text="${status == 404} ? 'Page not found' : 'Something went wrong'">Something went wrong</h1>
+    <p th:if="${status == 404}">This page, course or student doesn't exist, or isn't yours.</p>
+    <p><a th:href="@{/courses}">Back to my courses</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · Course Management'">Course Management</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <script th:src="@{/tables.js}" defer></script>
+</head>
+<body>
+<header th:fragment="header" class="top">
+    <a class="brand" th:href="@{/courses}">Course Management</a>
+    <nav>
+        <a th:href="@{/courses}">My courses</a>
+        <a th:href="@{/help}">Help</a>
+        <form th:action="@{/logout}" method="post"><button class="link">Log out</button></form>
+    </nav>
+</header>
+
+<label th:fragment="field(label, name, type, hint)">
+    <span th:text="${label}">Label</span>
+    <input th:type="${type}" th:field="*{__${name}__}" th:errorclass="wrong" th:attrappend="step=${type == 'number' ? 'any' : null}">
+    <small th:if="${hint}" th:text="${hint}">Hint</small>
+    <small class="error" th:if="${#fields.hasErrors('__${name}__')}" th:errors="*{__${name}__}">Error</small>
+</label>
+</body>
+</html>

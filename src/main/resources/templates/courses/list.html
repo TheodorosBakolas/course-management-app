@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('My courses')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <div class="title">
+        <h1>My courses</h1>
+        <a class="button" th:href="@{/courses/new}">Add a course</a>
+    </div>
+
+    <p class="empty" th:if="${courses.isEmpty()}">You have no courses yet.</p>
+    <table th:unless="${courses.isEmpty()}">
+        <thead>
+        <tr>
+            <th>Code</th>
+            <th>Title</th>
+            <th class="number">Year</th>
+            <th class="number">Semester</th>
+            <th class="number">Project / exam</th>
+            <th data-fixed><span class="hidden">Actions</span></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="course : ${courses}">
+            <td th:text="${course.code}">CS801</td>
+            <td>
+                <a class="main" th:href="@{/courses/{id}/students(id=${course.id})}" th:text="${course.title}">Title</a>
+                <div class="note" th:text="${course.syllabus}">Syllabus</div>
+            </td>
+            <td class="number" th:text="${course.year}">1</td>
+            <td class="number" th:text="${course.semester}">1</td>
+            <td class="number" th:text="|${course.projectWeight}% / ${course.examWeight}%|">40% / 60%</td>
+            <td class="actions">
+                <a th:href="@{/courses/{id}/statistics(id=${course.id})}">Statistics</a>
+                <a th:href="@{/courses/{id}/edit(id=${course.id})}">Edit</a>
+                <form th:action="@{/courses/{id}/delete(id=${course.id})}" method="post"
+                      data-confirm="Delete this course and its students?">
+                    <button class="link danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

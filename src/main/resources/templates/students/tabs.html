@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="tabs(current)">
+    <p class="path"><a th:href="@{/courses}">My courses</a> /</p>
+    <h1 th:text="${currentCourse.title}">Course</h1>
+    <nav class="tabs">
+        <a th:href="@{/courses/{id}/students(id=${currentCourse.id})}"
+           th:classappend="${current == 'students'} ? 'current'">Students</a>
+        <a th:href="@{/courses/{id}/statistics(id=${currentCourse.id})}"
+           th:classappend="${current == 'statistics'} ? 'current'">Statistics</a>
+    </nav>
+</div>
+</body>
+</html>

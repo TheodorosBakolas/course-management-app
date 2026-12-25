@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Course')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main class="narrow">
+    <h1>Course details</h1>
+    <!--/* No address: the form goes back to the page it is on, for a new course and for an old one. */-->
+    <form th:action="@{''}" th:object="${course}" method="post" class="fields card" novalidate>
+        <div class="pair">
+            <label th:replace="~{layout :: field('Code', 'code', 'text', 'For example CS801')}"></label>
+            <label th:replace="~{layout :: field('Title', 'title', 'text', null)}"></label>
+        </div>
+        <label>
+            <span>Syllabus</span>
+            <textarea th:field="*{syllabus}" rows="4" th:errorclass="wrong"></textarea>
+            <small class="error" th:if="${#fields.hasErrors('syllabus')}" th:errors="*{syllabus}">Error</small>
+        </label>
+        <div class="pair">
+            <label th:replace="~{layout :: field('Year', 'year', 'number', '1 to 5')}"></label>
+            <label th:replace="~{layout :: field('Semester', 'semester', 'number', '1 to 10')}"></label>
+        </div>
+        <label th:replace="~{layout :: field('The project counts for (%)', 'projectWeight', 'number', 'The final exam counts for the rest.')}"></label>
+        <div class="buttons">
+            <button class="button">Save</button>
+            <a th:href="@{/courses}">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

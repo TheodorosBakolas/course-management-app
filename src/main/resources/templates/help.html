@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Help')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main class="narrow">
+    <h1>Help</h1>
+    <h2>Courses</h2>
+    <p>"My courses" lists the courses you teach. Nobody else can see them. Click a title to see its students.</p>
+    <h2>Grades</h2>
+    <p>Grades go from 0 to 10 with up to two decimals, and 5 passes. Leave a grade empty until you have it.</p>
+    <p>The overall grade is a weighted average. For each course you choose how much the project counts, and the final
+        exam counts for the rest. With 40% for the project, 8 in the project and 6 in the exam give
+        8 × 0.4 + 6 × 0.6 = 6.8. It is rounded to one decimal, so 4.95 becomes 5.0 and passes.</p>
+    <h2>Statistics</h2>
+    <dl>
+        <dt>Median and percentiles</dt>
+        <dd>Half of the grades are below the median, and a quarter are below the 25th percentile.</dd>
+        <dt>Standard deviation and variance</dt>
+        <dd>How far the grades spread around the average. The variance is the standard deviation squared.</dd>
+        <dt>Skewness</dt>
+        <dd>Below 0, a few low grades pull the average down. Above 0, a few high grades pull it up.</dd>
+        <dt>Kurtosis</dt>
+        <dd>Above 0, there are more extreme grades than in a normal bell curve. Below 0, there are fewer.</dd>
+    </dl>
+    <p>A dash means there are too few grades for that number.</p>
+</main>
+</body>
+</html>

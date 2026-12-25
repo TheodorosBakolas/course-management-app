@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Student')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main class="narrow">
+    <p class="path">
+        <a th:href="@{/courses/{id}/students(id=${currentCourse.id})}" th:text="${currentCourse.title}">Course</a> /
+    </p>
+    <h1>Student details</h1>
+    <form th:action="@{''}" th:object="${student}" method="post" class="fields card" novalidate>
+        <div class="pair">
+            <label th:replace="~{layout :: field('Student number', 'studentNumber', 'text', null)}"></label>
+            <label th:replace="~{layout :: field('Name', 'name', 'text', null)}"></label>
+        </div>
+        <div class="pair">
+            <label th:replace="~{layout :: field('Department', 'department', 'text', null)}"></label>
+            <label th:replace="~{layout :: field('Year of registration', 'registrationYear', 'number', 'For example 2024')}"></label>
+        </div>
+        <div class="pair">
+            <label th:replace="~{layout :: field('Year of studies', 'yearOfStudies', 'number', null)}"></label>
+            <label th:replace="~{layout :: field('Semester', 'currentSemester', 'number', null)}"></label>
+        </div>
+        <div class="pair">
+            <label th:replace="~{layout :: field('Project grade', 'projectGrade', 'number', '0 to 10, or empty')}"></label>
+            <label th:replace="~{layout :: field('Final exam grade', 'finalExamGrade', 'number', '0 to 10, or empty')}"></label>
+        </div>
+        <div class="buttons">
+            <button class="button">Save</button>
+            <a th:href="@{/courses/{id}/students(id=${currentCourse.id})}">Cancel</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

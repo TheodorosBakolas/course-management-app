@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Statistics')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <div th:replace="~{students/tabs :: tabs('statistics')}"></div>
+    <p class="empty" th:if="${statistics.grades == 0}">There are no grades yet.</p>
+
+    <div th:classappend="${statistics.graded > 0} ? 'columns'" th:if="${statistics.grades > 0}">
+        <section class="card" th:if="${statistics.graded > 0}">
+            <h2>Overall grades</h2>
+            <p class="note" th:text="|${statistics.passed} of ${statistics.graded} graded students passed (5 or more).|">12 of 20</p>
+            <div class="chart">
+                <div class="bar" th:each="bar : ${statistics.bars}" th:classappend="${bar.passing} ? 'passed' : 'failed'">
+                    <span class="count" th:text="${bar.count > 0 ? bar.count : ''}">3</span>
+                    <span class="fill" th:style="|height: ${bar.heightInPercent}%|"></span>
+                    <span class="from" th:text="${bar.from}">5</span>
+                </div>
+            </div>
+            <p class="note">Each bar counts the grades that start with that number. The last one includes 10.</p>
+        </section>
+        <section>
+            <p class="note" th:if="${statistics.graded == 0}">An overall grade needs both grades of a student.</p>
+            <table>
+                <thead>
+                <tr>
+                    <th data-fixed>Statistic</th>
+                    <th class="number" data-fixed>Project</th>
+                    <th class="number" data-fixed>Final exam</th>
+                    <th class="number" data-fixed>Overall</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${statistics.rows}">
+                    <td th:text="${row.name}">Average</td>
+                    <td class="number" th:each="value : ${ {row.project, row.finalExam, row.overall} }"
+                        th:text="${value.isNaN()} ? '–' : ${#numbers.formatDecimal(value, 1, 'NONE', 2, 'POINT')}">7.10</td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</main>
+</body>
+</html>

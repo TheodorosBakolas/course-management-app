@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Log in')}"></head>
+<body class="login">
+<main class="card">
+    <h1>Course Management</h1>
+    <p class="note">For teachers: your courses, students and grades.</p>
+    <p class="message wrong" th:if="${param.error}">The user name or the password is wrong.</p>
+    <p class="message" th:if="${param.logout}">You are logged out.</p>
+    <form th:action="@{/login}" method="post" class="fields">
+        <label><span>User name</span><input name="username" autocomplete="username" required autofocus></label>
+        <label><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button">Log in</button>
+    </form>
+</main>
+</body>
+</html>
